@@ -4,7 +4,11 @@ I wanted to know if I could predict cycle life with only the first 100 cycles, b
 In a factory you can't wait 4 months to know if a cell is good. You need to know early.
 
 ## Data
-Severson et al., 2019 - 124 LFP / graphite cells, 3 batches.
+Severson et al., 2019 - 140 LFP / graphite cells, 3 batches.<br>
+Download the Severson dataset and place these 3 files in `data/`:<br>
+- `2017-05-12_batchdata_updated_struct_errorcorrect.mat` (Batch 1)<br>
+- `2017-06-30_batchdata_updated_struct_errorcorrect.mat` (Batch 2)<br>
+- `2018-04-12_batchdata_updated_struct_errorcorrect.mat` (Batch 3)<br>
 The .mat file is not a table. It's a bunch of references. I opened it with h5py and found:
 
 • summary has QDischarge per cycle, easy<br>
@@ -32,9 +36,10 @@ Each point in the plot is one cell. No averaged data.
 | --- | --- | 
 | battery-life-prediction.ipynb | From .mat to ΔQ to Random Forest, predicted vs real plot | 
 | true_vs_predicted.png | True vs predicted, 28 test cells | 
-| requirements.txt | pandas, numpy, scikit-learn, matplotlib, h5py | 
+| requirements.txt | pandas, numpy, scikit-learn, matplotlib, h5py, Jupyter | 
 
 ## How to run
-
-pip install -r requirements.txt<br>
+```bash
+pip install -r requirements.txt
 jupyter notebook battery-life-prediction.ipynb
+```
