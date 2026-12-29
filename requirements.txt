@@ -1,0 +1,5 @@
+pandas
+numpy
+matplotlib
+h5py
+jupyter
